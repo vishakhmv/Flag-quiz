@@ -4,28 +4,26 @@ import pg from "pg";
 
 const app = express();
 const port = 3000;
-let quiz=[];
+let quiz = [];
 
-
-const db=new pg.Client({
-  user:"postgres",
-  password:"87654321",
-  database:"world",
-  host:"localhost",
-  port:5432,
+const db = new pg.Client({
+  user: "postgres",
+  password: "",
+  database: "world",
+  host: "localhost",
+  port: 5432,
 });
 
 db.connect();
 
-db.query("SELECT * FROM flags",(err,res)=>{
-  if(err){
+db.query("SELECT * FROM flags", (err, res) => {
+  if (err) {
     console.log(err.stack);
-  }
-  else{
-    quiz=res.rows;
+  } else {
+    quiz = res.rows;
   }
   db.end();
-})
+});
 
 let totalCorrect = 0;
 
